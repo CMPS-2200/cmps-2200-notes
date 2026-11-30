@@ -14597,21 +14597,23 @@ $</p>
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput " data-mime-type="text/markdown">
 <h2 id="Implementing-Bor&#367;vka's-Algorithm">Implementing Bor&#367;vka's Algorithm<a class="anchor-link" href="#Implementing-Bor&#367;vka's-Algorithm">&#182;</a></h2><p>While there are edges remaining:</p>
 <ul>
-<li>select the minimum weight edge out of each vertex and contract each part defined by these edges into a vertex;<ul>
+<li><p>select the minimum weight edge out of each vertex;</p>
+<ul>
 <li>Can implement with a min <code>reduce</code> at each vertex: span $\Rightarrow O(\lg |V|)$.</li>
 </ul>
 </li>
-</ul>
+<li><p>add all selected edges to the MST.</p>
 <ul>
-<li>remove internal edges, and when there are redundant edges keep the minimum weight edge;<ul>
-<li>One run of star contraction: span $\Rightarrow O(\lg |V|)$.</li>
-</ul>
-</li>
-</ul>
-<ul>
-<li>add all selected edges to the MST.<ul>
 <li><code>filter</code>: span $\Rightarrow O(\lg |E|) \in O(\lg |V|)$</li>
 </ul>
+</li>
+<li><p>Generate a star partition over the selected edges and contract:</p>
+<ul>
+<li>remove internal edges, and when there are redundant edges keep the minimum weight edge;</li>
+<li>Star Partition: span $\Rightarrow O(\lg |V|)$.</li>
+</ul>
+</li>
+<li><p>Repeat until the MST is spans the graph.</p>
 </li>
 </ul>
 
@@ -14619,6 +14621,7 @@ $</p>
 </div><div class="fragment">
 <div class="jp-Cell-inputWrapper"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput " data-mime-type="text/markdown">
+<p>We expect to decrease our number of vertices by $3/4$ each iteration:</p>
 $$S(|V|) = S(\frac{3|V|}{4}) + \lg |V| \in O(\lg^2 |V|)$$
 </div>
 </div></div></section></section>
